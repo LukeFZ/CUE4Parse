@@ -13,7 +13,7 @@ using CUE4Parse.GameTypes.DFHO.Mobile.Encryption.Aes;
 using CUE4Parse.GameTypes.DragonSword.Encryption.Aes;
 using CUE4Parse.GameTypes.DreamStar.Encryption.Aes;
 using CUE4Parse.GameTypes.Embark.Encryption.Aes;
-using CUE4Parse.GameTypes.INikki.Encryption.Aes;
+using CUE4Parse.GameTypes.InfinityNikki.Encryption.Aes;
 using CUE4Parse.GameTypes.MindsEye.Encryption.Aes;
 using CUE4Parse.GameTypes.MisaOnline.Encryption.Aes;
 using CUE4Parse.GameTypes.MonsterHunterOutlanders.Encryption.Aes;
@@ -92,6 +92,7 @@ namespace CUE4Parse.FileProvider.Vfs
                 GAME_Rennsport => RennsportAes.RennsportDecrypt,
                 GAME_TonyHawkProSkater12 or GAME_TonyHawkProSkater34 => THPS12Aes.THPS12Decrypt,
                 GAME_InfinityNikki => InfinityNikkiAes.InfinityNikkiDecrypt,
+                GAME_InfinityNikkiV19 => InfinityNikkiAes.InfinityNikkiDecrypt,
                 GAME_Spectre => SpectreDivideAes.SpectreDecrypt,
                 GAME_MindsEye => MindsEyeAes.MindsEyeDecrypt,
                 GAME_NeedForSpeedMobile => NFSMobileAes.NFSMobileDecrypt,

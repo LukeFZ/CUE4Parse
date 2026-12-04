@@ -1,3 +1,4 @@
+using CUE4Parse.GameTypes.InfinityNikki;
 using CUE4Parse.UE4.Assets.Readers;
 using CUE4Parse.UE4.Objects.Core.Math;
 using CUE4Parse.UE4.Objects.UObject;
@@ -115,7 +116,7 @@ public class FWorldTileInfo
             Ar.SkipFString();
             Ar.SkipFString();
         }
-        else if (Ar.Game is GAME_InfinityNikki)
+        else if (Ar.Versions.IsInfinityNikkiVersion())
         {
             Ar.Position += 12;
             Ar.SkipFString();

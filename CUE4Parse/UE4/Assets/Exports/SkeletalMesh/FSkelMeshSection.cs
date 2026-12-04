@@ -1,4 +1,5 @@
 using CUE4Parse.UE4.Assets.Readers;
+using CUE4Parse.GameTypes.InfinityNikki;
 using CUE4Parse.UE4.Objects.Core.Math;
 using CUE4Parse.UE4.Objects.Engine;
 using CUE4Parse.UE4.Readers;
@@ -297,7 +298,7 @@ public class FSkelMeshSection
             bDisabled = Ar.ReadBoolean();
         }
 
-        if (Ar.Game is GAME_InfinityNikki) CustomData = Ar.Read<int>();
+        if (Ar.Versions.IsInfinityNikkiVersion()) CustomData = Ar.Read<int>();
         if (Ar.Game is GAME_DeadIsland2)
         {
             Ar.SkipFixedArray(18);
@@ -309,7 +310,8 @@ public class FSkelMeshSection
             GAME_OutlastTrials => 1,
             GAME_RogueCompany or GAME_BladeAndSoul or GAME_SYNCED or
                 GAME_StarWarsHunters or GAME_NeedForSpeedMobile or GAME_ValorantSource => 4,
-            GAME_FragPunk or GAME_InfinityNikki => 8,
+            GAME_FragPunk => 8,
+            {} when Ar.Versions.IsInfinityNikkiVersion() => 8,
             GAME_SuicideSquad => 11,
             GAME_MortalKombat1 => 12,
             GAME_Strinova => 18,

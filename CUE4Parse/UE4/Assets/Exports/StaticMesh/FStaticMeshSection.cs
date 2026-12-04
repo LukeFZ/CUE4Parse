@@ -1,3 +1,4 @@
+using CUE4Parse.GameTypes.InfinityNikki;
 using CUE4Parse.UE4.Assets.Readers;
 using CUE4Parse.UE4.Objects.UObject;
 using CUE4Parse.UE4.Readers;
@@ -73,7 +74,7 @@ public class FStaticMeshSection
         bAffectDistanceFieldLighting = Ar.Game >= GAME_UE5_1 && Ar.ReadBoolean();
         if (Ar.Game is GAME_RogueCompany or GAME_Grounded or GAME_Grounded2 or GAME_RacingMaster
             or GAME_MetroAwakening or GAME_Avowed or GAME_OutlastTrials or GAME_OuterWorlds2 or GAME_LiesofP) Ar.Position += 4;
-        if (Ar.Game is GAME_InfinityNikki)
+        if (Ar.Versions.IsInfinityNikkiVersion())
         {
             CustomData = Ar.Read<int>();
             Ar.Position += 8;

@@ -1,3 +1,4 @@
+using CUE4Parse.GameTypes.InfinityNikki;
 using CUE4Parse.UE4.Assets.Exports.Nanite;
 using CUE4Parse.UE4.Assets.Objects;
 using CUE4Parse.UE4.Assets.Readers;
@@ -175,7 +176,7 @@ public class FStaticMeshRenderData
         }
 
         if (Ar.Game is GAME_DeadzoneRogue) Ar.Position += 4;
-        if (Ar.Game is GAME_InfinityNikki or GAME_RogueCompany) Ar.Position += 8;
+        if (Ar.Game == GAME_RogueCompany || Ar.Versions.IsInfinityNikkiStaticMeshExtraULongNeeded()) Ar.Position += 8;
 
         var screenSizeLength = Ar.Game switch
         {

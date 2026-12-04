@@ -1,4 +1,5 @@
 using CUE4Parse.GameTypes.FF7.Assets.Objects;
+using CUE4Parse.GameTypes.InfinityNikki;
 using CUE4Parse.UE4.Assets.Objects;
 using CUE4Parse.UE4.Assets.Readers;
 using CUE4Parse.UE4.Objects.Core.Math;
@@ -119,7 +120,7 @@ public class FStaticMeshLODResources
                         var additionalBuffers = Ar.ReadArray(4, () => new FRawStaticIndexBuffer(Ar));
                         if (additionalBuffers[0] is { Buffer: {Length: > 0 }}) Sections[0].CustomData = 1; // flag for custom serialization in FStaticMeshRenderData
                         break;
-                    case GAME_InfinityNikki when Sections.Any(x => x.CustomData is 1):
+                    case {} when Ar.Versions.IsInfinityNikkiVersion() && Sections.Any(x => x.CustomData.HasValue && x.CustomData.Value == 1):
                         _ = Ar.ReadArray(4, () => new FRawStaticIndexBuffer(Ar));
                         break;
                 }

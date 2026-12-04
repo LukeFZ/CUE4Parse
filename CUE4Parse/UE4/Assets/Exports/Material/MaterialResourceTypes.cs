@@ -751,7 +751,7 @@ public class FUniformExpressionSet
     {
         var materialTextureParameterTypeCount = Ar.Game switch
         {
-            GAME_InfinityNikki => 8,
+            GAME_InfinityNikkiV19 => 8, //TODO: Does this apply to older versions?
             >= GAME_UE5_3 => 7,
             >= GAME_UE5_0 => 6,
             _ => 5,

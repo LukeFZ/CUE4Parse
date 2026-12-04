@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using CUE4Parse.Compression;
 using CUE4Parse.Encryption.Aes;
 using CUE4Parse.GameTypes.Tencent.ValorantSource.Encryption.Aes;
+using CUE4Parse.GameTypes.InfinityNikki;
 using CUE4Parse.UE4.Assets.Objects;
 using CUE4Parse.UE4.IO;
 using CUE4Parse.UE4.Objects.Core.Misc;
@@ -175,7 +176,7 @@ public class FPakEntry : VfsEntry
             CustomData = Ar.Read<byte>();
         }
 
-        if (reader.Game is GAME_InfinityNikki)
+        if (reader.Versions.IsInfinityNikkiPakEntryBitfieldChanged())
         {
             var compressionBlocksNum = (bitfield >> 6) & 0xFFFF;
             var isOffset32BitSafe = (bitfield >> 31) & 1;
@@ -277,7 +278,7 @@ public class FPakEntry : VfsEntry
         StructSize += reader.Ar.Game switch
         {
             GAME_TorchlightInfinite or GAME_EtheriaRestart or GAME_BlackMythWukong or GAME_ArcheAgeWar => 1,
-            GAME_InfinityNikki => 20,
+            { } when reader.Ar.Versions.IsInfinityNikkiExtraPakHashVersion() => 20,
             GAME_VisionsofMana => -3,
             _ => 0
         };

@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using CUE4Parse.GameTypes.InfinityNikki;
 using CUE4Parse.UE4.Assets.Objects;
 using CUE4Parse.UE4.Assets.Readers;
 using CUE4Parse.UE4.Objects.Core.Math;
@@ -68,7 +69,7 @@ public class FTexturePlatformData
         const long PlaceholderDerivedDataSize = 16;
         if (Ar.Game >= GAME_UE5_2)
         {
-            if (Ar.ReadFlag() && Ar.Game != GAME_InfinityNikki) // bUsingDerivedData
+            if (Ar.ReadFlag() && !Ar.Versions.IsInfinityNikkiVersion()) // bUsingDerivedData
                 throw new NotImplementedException("FTexturePlatformData deserialization using derived data is not implemented.");
             Ar.Position += PlaceholderDerivedDataSize - 1;
         }
@@ -77,7 +78,7 @@ public class FTexturePlatformData
             Ar.Position += PlaceholderDerivedDataSize;
         }
 
-        if (Ar.Game == GAME_InfinityNikki) Ar.Position += 4;
+        if (Ar.Game == GAME_InfinityNikkiV19) Ar.Position += 4;
 
         if (Ar.Game == GAME_PlayerUnknownsBattlegrounds)
         {

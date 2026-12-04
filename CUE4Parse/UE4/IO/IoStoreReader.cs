@@ -5,6 +5,7 @@ using System.Text;
 using CUE4Parse.Encryption.Aes;
 using CUE4Parse.FileProvider.Objects;
 using CUE4Parse.GameTypes.ProSpi.Encryption.Aes;
+using CUE4Parse.GameTypes.InfinityNikki;
 using CUE4Parse.UE4.Assets.Objects;
 using CUE4Parse.UE4.Exceptions;
 using CUE4Parse.UE4.IO.Objects;
@@ -296,6 +297,9 @@ public partial class IoStoreReader : AbstractAesVfsReader
             // For Lord of Mysteries utoc files are "synthetic", without dir index, so we can't test the key.
             compressedBuffer = DecryptCompressionBlock(compressedBuffer, (int) rawSize, blockIndex,
                 Game == GAME_LordOfMysteries || Game == GAME_FragPunk && Path.Contains("global", StringComparison.Ordinal));
+
+            if (Versions.IsInfinityNikkiIoStoreBlockProcessNeeded() && IsEncrypted && AesKey != null)
+                compressedBuffer = Versions.InfinityNikkiPostProcessDecryptedData(compressedBuffer, AesKey);
 
             byte[] src;
             if (compressionBlock.CompressionMethodIndex == 0)
